@@ -43,3 +43,7 @@ The `PMSM_Transient` class inherits from the [`MS_InputControl`](/docs/api/Analy
 | `num_time_steps` | `int` The number of time steps. :warning: *read-only* |
 | `save_fields` | `bool` A flag indicating whether to save the field data during the analysis. |
 | `sliding_mesh_properties` | `dict` A dictionary containing the sliding mesh properties for the analysis. :warning: *read-only* |
+
+## Advance: resolved winding and heat (Next)
+
+Individual-strand Transient uses SUFCUR2. Static restart uses matching PHICOIL, copper tags and NETWORK. See [the Advance API](../../Stator/winding-strand-analysis) for saved model settings, transposition, heat output controls and initial-transient interpretation.

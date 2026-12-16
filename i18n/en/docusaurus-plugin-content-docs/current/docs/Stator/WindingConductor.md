@@ -41,3 +41,7 @@ The conductor material is managed by `Winding Conductor > Conductor Material`. W
 `Stator.Conductor` is canonical and the legacy `Stator.Winding.winding_material` is removed on save.
 
 See the [Winding Conductor and Winding Detail API](../../api/Stator/winding-conductor).
+
+## Advance: individual-strand transient analysis
+
+See [strand meshing, transposition and saved analysis cases](./WindingStrandAnalysis) for this Advance feature in Next.

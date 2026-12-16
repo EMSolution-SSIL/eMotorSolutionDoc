@@ -37,3 +37,7 @@ from eMotorSolution.CheckPoints.Stator.winding_detail import (
 
 `StatorWindingData.set_layer_configuration()` accepts `Single`, `Distributed`, or `Concentrated` and updates the
 constrained layer number and coil span. Input format version `0.5` makes `Stator.Conductor` canonical.
+
+## Advance strand analysis (Next)
+
+See [Individual-Strand Analysis](./winding-strand-analysis) for resolved geometry, path permutations, SUFCUR2/PHICOIL circuits and retained Analysis model settings.

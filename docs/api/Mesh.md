@@ -135,3 +135,7 @@ Important members include `set_active_imported_profile()`, `set_source_mode()`, 
 `resolved_geo_script()`, `resolved_analysis_mesh_path()`, `validate_mesh_generation_sources()`, and
 `validate_analysis_mesh_sources()`. Imported GEO and Imported Mesh are mutually exclusive; external mesh mode rejects
 mesh generation and validates Gmsh 4.1 ASCII files and their physical groups.
+
+## Advance: conductor mesh controls (Next)
+
+Individual copper and insulation geometry is enabled by `project.stator.conductor.winding_detail.connection_mode = "resolved_strands"`. The GUI exposes Strand Copper Size, Skin Depth and Skin Layers. See the [Advance strand workflow](../docs/Stator/WindingStrandAnalysis) and [API guide](./Stator/winding-strand-analysis) for conforming insulation boundaries, skin layers, Segmentation and sector selection.
