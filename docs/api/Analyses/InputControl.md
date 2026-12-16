@@ -24,3 +24,6 @@ The `MS_InputControl` class is a base class for all analysis types in the eMotor
 | `path` | `str` The file path to the analysis JSON file. :warning: *read-only* |
 | `input_control` | `dict` The dictionary representation of the `pyemsol` input for the analysis. |
 
+## Analysisごとのモデル条件の保持（Next）
+
+`update()` を明示的に呼び出すと、現在のプロジェクト条件をそのAnalysisへ取り込み入力を再生成します。以降のプロジェクト変更・Validate・Runでは既存条件を保持します。`analysis.project_data` は保持したモデルを返し、project JSONの任意フィールド `project_settings` に保存されます。解析用メッシュも保持します。操作は[素線解析とケース比較](../../docs/Stator/WindingStrandAnalysis)、APIの詳細は[設定保持](../Stator/winding-strand-analysis#saved-analysis-model-settings)を参照してください。

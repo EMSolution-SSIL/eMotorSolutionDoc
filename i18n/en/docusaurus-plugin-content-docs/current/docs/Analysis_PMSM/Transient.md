@@ -90,3 +90,7 @@ $\Delta t=\frac{60}{360N}=\frac{1}{6N}$
 ## 結果の表示
 
 解析チェックポイントを右クリックし、`Plot Field` または `Plot Output` を選択することで、フィールド結果および出力結果を表示できます。フィールド結果は `Field` タブに、出力結果は `Output` タブにそれぞれ表示されます。内蔵のプロットツールを使用して、結果の可視化が可能です。
+
+## Advance: strand losses and case comparison (Next)
+
+See [individual-strand transient analysis](../Stator/WindingStrandAnalysis) for SUFCUR2, matching Static restart, HEAT density, path heat, transposition and retained Analysis settings. Choose **Update from Input Control** to explicitly apply the current project model to this case only; rerun to update results. **Save JSON** reads directly edited JSON back into the analysis properties.

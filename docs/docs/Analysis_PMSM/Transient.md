@@ -90,3 +90,7 @@ $\Delta t=\frac{60}{360N}=\frac{1}{6N}$
 ## 結果の表示
 
 解析チェックポイントを右クリックし、`Plot Field` または `Plot Output` を選択することで、フィールド結果および出力結果を表示できます。フィールド結果は `Field` タブに、出力結果は `Output` タブにそれぞれ表示されます。内蔵のプロットツールを使用して、結果の可視化が可能です。
+
+## Advance向け: 素線損失と解析ケース比較（Next）
+
+[素線メッシュ・転位と過渡解析](../Stator/WindingStrandAnalysis)に、SUFCUR2、同一定義のStatic restart、発熱密度・経路別発熱、転位とAnalysis条件の保持を記載しています。**Update from Input Control** は、現在のプロジェクト条件を選択したAnalysisだけへ明示的に反映する操作です。結果を更新するには再計算してください。JSON直接編集後のプロパティへの読み戻しは **Save JSON** で行います。

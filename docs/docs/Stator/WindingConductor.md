@@ -41,3 +41,7 @@ Slot Packingでは、導体断面、絶縁、スロットライナー、導体�
 `Stator.Conductor`が正規の所有者で、旧`Stator.Winding.winding_material`は保存時に除去されます。
 
 Python APIは[Winding Conductor and Winding Detail API](../../api/Stator/winding-conductor)を参照してください。
+
+## Advance向けの個別素線解析
+
+NextのAdvance向け機能については、[素線メッシュ・転位と過渡解析](./WindingStrandAnalysis)を参照してください。
