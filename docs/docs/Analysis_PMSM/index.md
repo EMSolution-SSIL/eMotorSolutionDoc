@@ -6,6 +6,9 @@ title: "PMSM Analysis"
 
 Efficiency Mapの操作手順は[効率・性能マップ](./Efficiency_Map)を参照してください。
 
+
+Nextの損失機能は[鉄損・PM渦電流損](./LossPostprocessing.md)、[損失モデルと効率マップ](./LossFrequencyMap.md)を参照してください。
+
 import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

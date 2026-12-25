@@ -68,5 +68,9 @@ Speed、Torque、Control Strategy（`AUTO`、`MIN_CURRENT`、`MAX_EFFICIENCY`）
 - `INFEASIBLE`: 計算は完了したが制約外
 - APIエラー: 入力、成果物、任意損失モデルなどの実行失敗
 
-任意損失モデルは既存の運転点を再探索せず、結果のポスト処理に使用されます。
+Nextでは損失の適用方式を明示選択できます。後処理方式は選択済み運転点を保持し、合算G方式は対応する回路・探索条件で鉄損・PM損失を反映します。
 詳細なPython APIは[PMSM Efficiency Map API](../../api/Analyses/PMSM/PMSM_Efficiency_Map)を参照してください。
+
+## 周波数依存の鉄損・PM損失（Next）
+
+周波数別の直接計算、係数作成・独立検証、モデルJSONの選択、後処理／合算G方式の設定は[損失モデルと効率マップ](./LossFrequencyMap.md)を参照してください。材料・円筒座標・PMモデルは[鉄損・PM渦電流損](./LossPostprocessing.md)にまとめています。既存の保存済み設定・結果も引き続き利用できます。
