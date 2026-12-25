@@ -14,7 +14,7 @@ Transient、Back EMF、dq analysis、torque vs current、Efficiency Mapに対応
 ここではeMotorSolutionの操作を説明します。計算手法の定式化や精度検証の詳細は、EMSolutionDocsまたは技術解説サイトで扱います。
 :::
 
-## 1. 材料と解析条件を準備する
+## 1. 材料と解析条件を準備する {#1-prepare-materials}
 
 [Materials](../Materials/index.md)で、次の物性を確認します。
 
@@ -33,7 +33,7 @@ Transient、Back EMF、dq analysis、torque vs current、Efficiency Mapに対応
 PM sourceに使う磁石の2D導電率は0にします。同じ磁石領域の2D渦電流損とPM専用損失を重ねて採用しないでください。**FEM Joule** は保存磁界からのジュール損評価で、巻線回路の銅損やPM専用損失の追加コピーとして合算しません。
 :::
 
-## 2. 鉄損を設定する
+## 2. 鉄損を設定する {#2-configure-iron-loss}
 
 **Iron / FEM Joule** タブで **Calculate saved-field iron / FEM Joule loss** を有効にし、Adopted componentsの **Iron** を選びます。
 
@@ -49,13 +49,13 @@ PM sourceに使う磁石の2D導電率は0にします。同じ磁石領域の2D
 
 座標の追加・選択だけなら、対応する保存磁界を使って後処理できます。通常2D解析の再実行は不要です。過去結果は自動更新されないため、損失ジョブは再実行してください。
 
-### Post1Dの並列数
+### Post1Dの並列数 {#post1d-threads}
 
 元入力からの継承、逐次、自動、スレッド数指定を選択できます。元の **PARALLEL_NO** が大きい場合も継承されます。実行結果で要求数・実使用数・逐次へ戻った理由を確認します。
 
 複数運転点の同時実行では、ケースの並列数と各Post1Dジョブのスレッド数を合わせて管理してください。並列数を増やしても、時間刻みや非線形収束条件の確認は必要です。
 
-## 3. PMモデルを選ぶ
+## 3. PMモデルを選ぶ {#3-choose-the-pm-model}
 
 **PM eddy loss** タブで **Calculate PM loss** を有効にし、Modelを選択します。同じ物理領域には1モデルを採用します。
 
@@ -71,7 +71,7 @@ PM sourceに使う磁石の2D導電率は0にします。同じ磁石領域の2D
 
 **Inspect source / list MagnetIDs** で対象磁石を確認できます。Material ID、MagnetID、軸方向segment IDは別の識別子です。
 
-### Br±から外部Rを同定する
+### Br±から外部Rを同定する {#identify-r-from-br-cases}
 
 1. Model 3と **External R source → Identify from Br+ / Br− 2D solves** を選択します。
 2. **Br perturbation [%]** と対象MagnetIDを確認します。初回は **Check epsilon / 2 sensitivity** で摂動量への依存も確認します。
@@ -82,7 +82,7 @@ PM sourceに使う磁石の2D導電率は0にします。同じ磁石領域の2D
 
 追加解析はAnalysis配下の **loss_postprocess/workflows/** に保存され、元の材料やBase入力を直接書き換えません。再利用では同定済みworkflowをロードし、異なる運転条件のRを無条件に流用しないでください。
 
-## 4. Transient / Back EMFで実行する
+## 4. Transient / Back EMFで実行する {#4-run-transient--back-emf-losses}
 
 Model 1 / 2は、損失sourceを保存した通常解析のあとに実行します。
 
@@ -96,7 +96,7 @@ Model 1 / 2は、損失sourceを保存した通常解析のあとに実行しま
 
 通常解析の直後に損失も実行したい場合は **Run selected loss jobs after the Transient solve** を有効にします。Back EMFも同様です。新規既定値は自動損失ジョブOFFです。
 
-### 時間ステップと周期
+### 時間ステップと周期 {#steps-and-periods}
 
 Transient / Back EMFの **Number of time steps** には、出力したいステップ数Nを入力します。中央差分では将来点が別に計算されます。
 
@@ -107,13 +107,13 @@ Transient / Back EMFの **Number of time steps** には、出力したいステ�
 
 90という数自体が一周期を意味するわけではありません。時間刻み・回転数・極数から周期を確認します。4極、1500 rpmなら電気基本波は50 Hz、一周期は0.02 sです。PM波形が一電気周期で繰り返さない場合は、実際の繰返しに合う長いsource周期を使います。
 
-### 反作用計算の収束と進捗
+### 反作用計算の収束と進捗 {#reaction-convergence}
 
 **Reaction / convergence** の新規推奨初期値は、最小2周期、周期相対許容値1e-3、PM線形相対許容値1e-6、TP-EECなしです。保存済みの独自設定は自動上書きしません。
 
 TP-EECは対応モデル・外部R条件で選択します。PM反作用ソルバの周期加速であり、通常2D Transientの設定とは別です。周期数、収束履歴、実行時間を確認してください。別の絶対許容値などを周期相対許容値と混同せず、条件変更後は損失・分布の変化も確認します。
 
-## 5. dq analysis / torque vs currentでまとめて計算する
+## 5. dq analysis / torque vs currentでまとめて計算する {#5-dq-analysis--torque-vs-current-batches}
 
 1. 親Analysisに電流配列・進角配列・回転数を設定します。dq analysisの位相は−90/0/90°です。
 2. 右クリックで **Loss postprocessing…** を開きます。
@@ -125,7 +125,7 @@ TP-EECは対応モデル・外部R条件で選択します。PM反作用ソル�
 
 通常のdq・トルク・BM結果は保持し、損失用周期sourceを別に計算します。**Prepare 2D sources** はsource準備だけ、**Run losses from saved sources** は一致する完了sourceだけを使います。後者は不足sourceを新規計算しません。
 
-## 6. 結果を見る・発熱データを取り出す
+## 6. 結果を見る・発熱データを取り出す {#6-inspect-results-and-heat-output}
 
 単一ケースでは **Jobs / results** のジョブ行を選び、その後に対応する表示ボタンを使用します。
 
@@ -146,7 +146,7 @@ TP-EECは対応モデル・外部R条件で選択します。PM反作用ソル�
 
 eMachineSimへ渡す場合は発熱密度／QVOL出力を有効にし、対象の完了ジョブの結果フォルダを使います。運転条件・座標・体積・全機／計算領域を合わせて渡してください。eMachineSim側の写像・結合熱解析の受入は別工程です。
 
-## 次の操作
+## 次の操作 {#next-steps}
 
 - [周波数別損失モデルと効率マップ](./LossFrequencyMap.md)
 - [Transient](./Transient.md) / [Back EMF](./BackEMF.md)

@@ -16,13 +16,13 @@ Efficiency Mapでは電流・進角・周波数ごとの鉄損・PM損失から�
 **Calculate efficiency map** は、磁束・トルクのBMと選択した損失モデルから効率を計算します。損失ケースを計算しただけでは、そのモデルが効率計算へ自動で接続されるわけではありません。
 :::
 
-## 1. 磁束・トルクデータを準備する
+## 1. 磁束・トルクデータを準備する {#1-prepare-flux-and-torque-data}
 
 Efficiency Mapの電流配列・進角配列、回転数、Sliding mesh propertiesを設定し、従来のAnalysisのRunと **Convert dq-axis and write em2bm.json** でBMを準備します。[通常のEfficiency Map操作](./Efficiency_Map.md)も参照してください。
 
 BM作成と以下の周波数別損失source計算は別です。損失画面から選択ケースを実行するだけなら、親AnalysisのRunは必須ではありません。
 
-## 2. 周波数と独立検証点を設定する
+## 2. 周波数と独立検証点を設定する {#2-enter-frequencies-and-validation-points}
 
 右クリックで **Loss postprocessing…** を開き、**Common iron / PM settings…** で材料・モデル・座標を確認します。
 
@@ -41,7 +41,7 @@ BM作成と以下の周波数別損失source計算は別です。損失画面か
 
 係数作成用周波数が空の場合はLoss evaluation speed、未指定ならAnalysis回転数を継承します。単一周波数だけで広い速度範囲の有効性を確認したことにはなりません。
 
-## 3. 選択ケースを計算する
+## 3. 選択ケースを計算する {#3-calculate-selected-cases}
 
 1. **Source / execution options** で周期・再利用・自動実行を確認します。初回は手動実行を使えます。
 2. **Rebuild case list / preview** でケース数、役割、回転数を確認し、Use列で対象を選びます。
@@ -52,7 +52,7 @@ BM作成と以下の周波数別損失source計算は別です。損失画面か
 
 入力・source・SDKが一致する場合だけ再利用します。中断後は **Resume batch…**、保存結果の再読込みは **Refresh latest summary** を使います。
 
-## 4. 係数を作成して検証する
+## 4. 係数を作成して検証する {#4-build-and-validate-coefficients}
 
 直接計算が揃ったら、上側の設定欄にある **Build / validate coefficient model from latest direct run** を押します。見えない場合は設定欄をスクロールしてください。画面下部の実行ボタンとは別の場所です。
 
@@ -73,7 +73,7 @@ loss_postprocess/frequency_runs/
 
 **validation_report.json** で周波数だけでなく、中間電流・進角の誤差も確認します。ファイルが作成されたことと、精度基準合格は別です。不合格なら節点、時間分解能、メッシュ、解析条件を見直し、未検証領域へ外挿しないでください。
 
-## 5. 効率計算にモデルを選択する
+## 5. 効率計算にモデルを選択する {#5-select-a-model-for-efficiency}
 
 Efficiency Mapのプロパティ内 **Efficiency Map → lossModel** を設定します。対応するems_motor_ntと補助Pythonモジュールが必要です。後処理／合算G接続にはv0.7.1対応基盤を使います。
 
@@ -94,7 +94,7 @@ Efficiency Mapのプロパティ内 **Efficiency Map → lossModel** を設定�
 
 モデル未指定では従来のBM鉄損設定を維持します。鉄損を返すモデルは旧BM鉄損と二重加算しません。ただし後処理では旧鉄損を使った探索の影響は戻せません。純粋な後処理比較は、従来BMの **IronLoss=0** で探索し、選択した損失を後から適用する条件を使います。
 
-## 6. 結果とモデル状態を確認する
+## 6. 結果とモデル状態を確認する {#6-inspect-results-and-model-status}
 
 効率だけでなく、BM参照電流と端子電流、銅損、鉄損、PM損失を分けて確認します。点別状態を出力するAPIでは **ok** に加え **converged、feasible、point_status** も確認します。ファイルAPIが返さない状態を、表示効率だけから推定しないでください。
 
