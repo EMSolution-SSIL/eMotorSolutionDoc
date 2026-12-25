@@ -90,3 +90,9 @@ $\Delta t=\frac{60}{360N}=\frac{1}{6N}$
 ## 結果の表示
 
 解析チェックポイントを右クリックし、`Plot Field` または `Plot Output` を選択することで、フィールド結果および出力結果を表示できます。フィールド結果は `Field` タブに、出力結果は `Output` タブにそれぞれ表示されます。内蔵のプロットツールを使用して、結果の可視化が可能です。
+
+## Iron / PM loss postprocessing (Next)
+
+Right-click this analysis and open **Loss postprocessing…**. Apply source-export settings, close the dialog and Run the analysis before using Run loss jobs. Apply settings alone starts no solve.
+
+See [Iron and PM eddy losses](./LossPostprocessing.md) for materials, cylindrical coordinates, three PM models, Br± R identification and results. Existing analysis outputs remain available.

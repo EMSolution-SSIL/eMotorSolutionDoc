@@ -99,3 +99,9 @@ dq変換は，ロータの初期位置がd軸（ロータ磁石のN極の方向�
 :::warning
 DQ解析では，`Plot Field` で表示できるフィールドデータの表示には対応できていません。今後のバージョンで，解析条件を選択して表示できるように対応する予定です。
 :::
+
+## Iron / PM loss postprocessing (Next)
+
+Right-click this analysis and open **Loss postprocessing…**. Run selected cases — 2D / R / losses prepares periodic sources and losses per selected operating point; a prior normal parent Run is not required.
+
+See [Iron and PM eddy losses](./LossPostprocessing.md) for materials, cylindrical coordinates, three PM models, Br± R identification and results. Existing analysis outputs remain available.

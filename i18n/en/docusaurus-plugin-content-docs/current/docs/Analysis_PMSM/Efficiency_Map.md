@@ -65,5 +65,9 @@ An operating point outside the constraints is returned as `INFEASIBLE` and is di
 - `INFEASIBLE`: evaluation completed but the point violates constraints
 - API error: input, artifact, or custom-loss execution failed
 
-Custom loss models are applied as post-processing to existing operating points; they do not search for new points.
+In Next, select postprocessing or combined conductance explicitly. Postprocessing retains selected operating points; combined conductance includes the selected iron/PM model in the supported circuit/search configurations.
 See the [PMSM Efficiency Map API](../../api/Analyses/PMSM/PMSM_Efficiency_Map) for the Python API.
+
+## Frequency-dependent iron / PM losses (Next)
+
+See [Loss models and efficiency maps](./LossFrequencyMap.md) for direct frequency cases, coefficient construction, independent validation, model-file selection and postprocess/combined-G settings. Materials, cylindrical coordinates and PM models are covered in [Iron and PM eddy losses](./LossPostprocessing.md). Existing saved settings and results remain supported.

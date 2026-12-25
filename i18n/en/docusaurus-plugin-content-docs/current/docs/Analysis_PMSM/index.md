@@ -6,6 +6,9 @@ The following analyses are available for interior and surface permanent-magnet s
 
 See [Efficiency and Performance Map](./Efficiency_Map) for the Efficiency Map workflow.
 
+
+See [Iron and PM eddy losses (Next)](./LossPostprocessing.md) and [Frequency loss models and efficiency maps (Next)](./LossFrequencyMap.md) for the new saved-field workflow.
+
 import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

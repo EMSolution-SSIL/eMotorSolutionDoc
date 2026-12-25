@@ -84,3 +84,9 @@ title: Back EMF
 無負荷誘起電圧波形は、dq変換された波形も表示できます。これにより、モータの制御特性をより詳細に分析できます。
 dq変換は，ロータの初期位置がd軸（ロータ磁石のN極の方向）とU相巻線のなす角である電気角に基づいて行われます。`Print Sliding Mesh Properties`ではd軸とU相巻線が一致する角度を `Rotor Position` の値として出力します。
 :::
+
+## 鉄損・PM損失ポスト処理（Next）
+
+解析を右クリックして **Loss postprocessing…** を開きます。source出力設定を反映し、設定画面を閉じて通常解析をRunした後に **Run loss jobs** を実行します。Apply settingsだけでは計算は始まりません。
+
+材料・円筒座標・PMの3モデル・Br±外部R同定・結果表示の手順は[鉄損・PM渦電流損](./LossPostprocessing.md)を参照してください。従来の解析出力も引き続き利用できます。
