@@ -126,12 +126,11 @@ const config = {
             position: 'left',
             label: 'API',
           },
-          // {
-          //   type: 'docSidebar',
-          //   sidebarId: 'showcasesSidebar',
-          //   position: 'left',
-          //   label: 'Showcases',
-          // },
+          {
+            to: '/docs/next/showcases/showcases-intro',
+            position: 'left',
+            label: 'Case Studies',
+          },
           // { to: '/blog', label: 'Blog', position: 'left' },
           {
             type: 'docsVersionDropdown',
